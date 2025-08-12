@@ -9,9 +9,8 @@ import ui
 import globalVars
 from scriptHandler import script
 from mathPres import MathInteractionNVDAObject as FakeUi
+from brailleInput import handler as brailleHandler
 from core import callLater
-import brailleInput
-from inputCore import InputGesture
 
 #hack: Abuse math content registration to move focus to an object that can take our layered scripts.
 class AccentFakeUi(FakeUi):
@@ -21,13 +20,14 @@ class AccentFakeUi(FakeUi):
     #add more here when needed.
     charTypes = ['acute', 'tilde', 'grave']
     curType = 0
-    
+
     def __init__(self, *args, **kwargs):
-        super().__init__()
+        super().__init__(*args, **kwargs)
         self.buffer = []
         self.caps = False
-    
-    @script(gesture="kb:upArrow")
+
+
+    @script(gesture='kb:upArrow')
     def script_previousCharType(self, gesture):
         self.curType = (self.curType - 1 + len(self.charTypes) ) % len(self.charTypes)
         self.name = self.charTypes[self.curType]
@@ -49,7 +49,7 @@ class AccentFakeUi(FakeUi):
         ui.message(('cap' if self.caps else '') + ch)
 
     def event_loseFocus(self):
-        core.callLater(10, brailleInput.handler.sendChars(self.buffer)) #type: ignore
+        core.callLater(10, brailleHandler.sendChars, self.buffer)
 
     def getScript(self, gesture):
         script = super().getScript(gesture)
@@ -66,8 +66,8 @@ class AccentFakeUi(FakeUi):
         ui.message('%s deleted' % self.buffer[-1])
         self.buffer = self.buffer[:-1]
 
-    @script(gesture=        'kb:a')
-    def script_a(self, gesture: InputGesture):
+    @script(gesture='kb:a')
+    def script_a(self, gesture):
         ct = self.curType
         if ct == 0:
             self.sendChar(('Á' if self.caps else 'á'))
@@ -131,5 +131,6 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
     category='accent manager',
     description='Insert accented chars')
     def script_insert_accented_chars(self, gesture):
-        newUi = AccentFakeUi()
-        newUi.setFocus()
+        focus = api.getFocusObject()
+        ui = AccentFakeUi(focus)
+        ui.setFocus()
