@@ -1,0 +1,46 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the 'accentManager' package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: 'accentManager' '1.0'\n"
+"Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
+"POT-Creation-Date: 2025-11-09 19:35+0100\n"
+"PO-Revision-Date: 2025-11-09 19:41+0100\n"
+"Last-Translator: NetB di Leonardo Marenda <posta@netb.pro>\n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.5\n"
+
+#. Add-on summary, usually the user visible name of the addon.
+#. Translators: Summary for this add-on
+#. to be shown on installation and add-on information found in Add-ons Manager.
+#: buildVars.py:23
+msgid "Accent Manager"
+msgstr ""
+
+#. Add-on description
+#. Translators: Long description to be shown for this add-on on add-on information from add-ons manager
+#: buildVars.py:26
+msgid ""
+"Provide a very simple user interface for managing accented characters with a "
+"screen reader.\n"
+"\tPress NVDA+/ to envoke.\n"
+"\tPress arrows to select accent type\n"
+"\tPress a letter to use.\n"
+"\tPress up/down to enable/disable caps.\n"
+"\tPress escape to type real chars."
+msgstr ""
+"Fornisce un'interfaccia molto semplice per la gestione degli accenti con "
+"screen reader.\n"
+"\tPremere NVDA+\\ per aprire l'interfaccia.\n"
+"\tPremere le frecce verticali per scegliere il tipo di accento.\n"
+"\tPremere la lettera da inserire.\n"
+"\tPremere le frecce su o giù per abilitare o disabilitare le maiuscole.\n"
+"\tPremere escape per digitare lettere normali."
